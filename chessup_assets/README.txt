@@ -1,0 +1,1 @@
+The ten PNG piece sprites are cropped from the chess-piece artwork visible in the supplied Chess.com screenshot and made transparent. The white and black queen SVGs are matching hand-drawn additions because queens were not visible in the reference screenshot.

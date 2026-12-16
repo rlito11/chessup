@@ -1,0 +1,19 @@
+STOCKFISH SETUP — CHESSUP ON GITHUB PAGES
+
+The project does not include the Stockfish engine binary. GitHub Pages can host Stockfish files, but it will not install them automatically.
+
+You need a browser-compatible, single-thread Stockfish.js build containing:
+  stockfish.js       the worker JavaScript file (the app looks for this exact name)
+  matching .wasm     the exact WASM binary referenced by that JS worker
+
+Both files must come from the same Stockfish.js distribution/release. Keep the WASM filename exactly as the JS build expects. Do not use a Node-only build, and do not mix files from different releases.
+
+Place both files in the GitHub repository root, beside index.html. Commit the files. After GitHub Pages finishes republishing, open ChessUp, start a game, tap Setup under the engine status, and press “Check for engine files again”. A successful UCI handshake changes the engine badge to STOCKFISH · LOCAL.
+
+If the check fails, verify:
+- The JS filename is exactly stockfish.js.
+- The WASM file is in the same directory as index.html.
+- The WASM filename is exactly the one referenced by stockfish.js.
+- The selected build supports a browser single-thread Web Worker.
+
+Until the matching files are present, ChessUp remains playable with its built-in style-aware search fallback. That fallback is not Stockfish.
